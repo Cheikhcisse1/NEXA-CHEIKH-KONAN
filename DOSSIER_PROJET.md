@@ -2,7 +2,7 @@
 
 **Auteur : Cheikh KONAN** · Projet individuel · M2 Data & IA · BC3 / RNCP 41813  
 **Version :** prototype pédagogique · **Date métier du kit :** lundi 7 décembre 2026  
-**Application publique :** à compléter après déploiement Render (non publiée à ce stade).
+**Application publique :** https://cheikh-konan.onrender.com
 
 ## 1. Résumé
 NEXA est un assistant administratif IA destiné aux cinq profils du personnel. Il combine les données fictives de `nexa.db` et les procédures des neuf documents métier. Le prototype couvre huit thématiques, applique les droits dans le code Python et prépare des aides à l'action sans modifier la base ni envoyer de message.
@@ -76,7 +76,7 @@ L'interface annonce explicitement une IA. Les journaux ne stockent que profil, o
 
 Les données sont fictives. Avec de vraies données : authentification institutionnelle, base légale, information des personnes, analyse d'impact si nécessaire, politique de conservation et hébergement conforme devront être définis. Les profils sélectionnables dans l'interface ne constituent pas une authentification réelle.
 
-Déploiement : `render.yaml` et `Procfile` sont fournis pour Render ; Hugging Face Spaces n'est pas utilisé. **Le service n'a pas encore été créé ni publié** : l'URL publique doit être ajoutée dans `LISEZMOI.md` après déploiement et test externe. L'offre gratuite peut mettre le service en veille.
+Déploiement : `render.yaml` et `Procfile` sont fournis pour Render ; Hugging Face Spaces n'est pas utilisé. **Service publié** sur https://cheikh-konan.onrender.com (Render, offre gratuite). L'offre gratuite peut mettre le service en veille.
 
 Limites : interprétation du langage naturel par règles et LLM facultatif ; données figées ; absence d'authentification ; résultats plafonnés à 20 lignes ; procédures fictives ; pas d'action d'écriture. Suites possibles : authentification SSO, journalisation centralisée sans contenu, tests de charge, monitoring, validation métier et sauvegardes.
 

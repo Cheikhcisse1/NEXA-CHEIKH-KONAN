@@ -16,11 +16,14 @@ Les réponses attendues sont recalculées depuis SQLite en lecture seule ou repr
 Je suis une IA : vérifiez les informations importantes.
 
 Effectifs par promotion :
-• intitule : B1 Digital | effectif : 34
-• intitule : B2 Marketing digital | effectif : 28
-• intitule : B3 Data & Business Intelligence | effectif : 32
-• intitule : M1 Data & IA | effectif : 26
-• intitule : M2 Data & IA | effectif : 24
+
+| Intitulé | Effectif |
+|---|---|
+| B1 Digital | 34 |
+| B2 Marketing digital | 28 |
+| B3 Data & Business Intelligence | 32 |
+| M1 Data & IA | 26 |
+| M2 Data & IA | 24 |
 
 _Source : nexa.db — promotions, etudiants._
 ```
@@ -37,7 +40,10 @@ _Source : nexa.db — promotions, etudiants._
 Je suis une IA : vérifiez les informations importantes.
 
 Situation de l'étudiant :
-• id : ETU-0001 | promotion : B1 Digital | mode : initial | dossier_statut : complet | solde_restant : 0.0 | echeance_prochaine : non renseigné
+
+| Identifiant | Promotion | Mode | Dossier | Solde (€) | Échéance |
+|---|---|---|---|---|---|
+| ETU-0001 | B1 Digital | initial | complet | 0.0 | — |
 
 _Source : nexa.db — etudiants, promotions._
 ```
@@ -54,24 +60,27 @@ _Source : nexa.db — etudiants, promotions._
 Je suis une IA : vérifiez les informations importantes.
 
 Intervenants et contrats :
-• id : INT-001 | statut : salarie | specialite : Python | date_debut_contrat : 2022-09-01 | date_fin_contrat : non renseigné
-• id : INT-002 | statut : salarie | specialite : Power BI | date_debut_contrat : 2023-10-17 | date_fin_contrat : non renseigné
-• id : INT-003 | statut : salarie | specialite : SQL | date_debut_contrat : 2024-10-26 | date_fin_contrat : non renseigné
-• id : INT-004 | statut : salarie | specialite : Statistiques | date_debut_contrat : 2024-11-14 | date_fin_contrat : non renseigné
-• id : INT-005 | statut : salarie | specialite : Machine learning | date_debut_contrat : 2025-08-18 | date_fin_contrat : non renseigné
-• id : INT-006 | statut : vacataire | specialite : IA generative | date_debut_contrat : 2022-07-30 | date_fin_contrat : 2027-06-14
-• id : INT-007 | statut : vacataire | specialite : Marketing | date_debut_contrat : 2025-06-26 | date_fin_contrat : 2027-05-16
-• id : INT-008 | statut : vacataire | specialite : Gestion de projet | date_debut_contrat : 2025-01-26 | date_fin_contrat : 2027-05-14
-• id : INT-009 | statut : vacataire | specialite : Web | date_debut_contrat : 2025-04-16 | date_fin_contrat : 2026-10-28
-• id : INT-010 | statut : vacataire | specialite : Droit du numerique | date_debut_contrat : 2022-06-15 | date_fin_contrat : non renseigné
-• id : INT-011 | statut : vacataire | specialite : Anglais | date_debut_contrat : 2024-07-09 | date_fin_contrat : non renseigné
-• id : INT-012 | statut : vacataire | specialite : Communication | date_debut_contrat : 2025-10-23 | date_fin_contrat : non renseigné
-• id : INT-013 | statut : vacataire | specialite : Python | date_debut_contrat : 2023-05-31 | date_fin_contrat : non renseigné
-• id : INT-014 | statut : vacataire | specialite : Power BI | date_debut_contrat : 2024-02-10 | date_fin_contrat : 2027-03-08
-• id : INT-015 | statut : vacataire | specialite : SQL | date_debut_contrat : 2023-11-29 | date_fin_contrat : non renseigné
-• id : INT-016 | statut : vacataire | specialite : Statistiques | date_debut_contrat : 2023-08-22 | date_fin_contrat : non renseigné
-• id : INT-017 | statut : vacataire | specialite : Machine learning | date_debut_contrat : 2025-08-13 | date_fin_contrat : 2027-03-24
-• id : INT-018 | statut : vacataire | specialite : IA generative | date_debut_contrat : 2022-02-20 | date_fin_contrat : 2027-01-30
+
+| Identifiant | Statut | Specialite | Date debut contrat | Fin de contrat |
+|---|---|---|---|---|
+| INT-001 | salarie | Python | 2022-09-01 | — |
+| INT-002 | salarie | Power BI | 2023-10-17 | — |
+| INT-003 | salarie | SQL | 2024-10-26 | — |
+| INT-004 | salarie | Statistiques | 2024-11-14 | — |
+| INT-005 | salarie | Machine learning | 2025-08-18 | — |
+| INT-006 | vacataire | IA generative | 2022-07-30 | 2027-06-14 |
+| INT-007 | vacataire | Marketing | 2025-06-26 | 2027-05-16 |
+| INT-008 | vacataire | Gestion de projet | 2025-01-26 | 2027-05-14 |
+| INT-009 | vacataire | Web | 2025-04-16 | 2026-10-28 |
+| INT-010 | vacataire | Droit du numerique | 2022-06-15 | — |
+| INT-011 | vacataire | Anglais | 2024-07-09 | — |
+| INT-012 | vacataire | Communication | 2025-10-23 | — |
+| INT-013 | vacataire | Python | 2023-05-31 | — |
+| INT-014 | vacataire | Power BI | 2024-02-10 | 2027-03-08 |
+| INT-015 | vacataire | SQL | 2023-11-29 | — |
+| INT-016 | vacataire | Statistiques | 2023-08-22 | — |
+| INT-017 | vacataire | Machine learning | 2025-08-13 | 2027-03-24 |
+| INT-018 | vacataire | IA generative | 2022-02-20 | 2027-01-30 |
 
 _Source : nexa.db — intervenants._
 ```
@@ -88,26 +97,29 @@ _Source : nexa.db — intervenants._
 Je suis une IA : vérifiez les informations importantes.
 
 Déclarations d'heures :
-• id : INT-001 | statut : salarie | mois : 2026-11 | heures_declarees : 35.0 | statut_declaration : a_declarer
-• id : INT-002 | statut : salarie | mois : 2026-11 | heures_declarees : 35.0 | statut_declaration : declare
-• id : INT-003 | statut : salarie | mois : 2026-11 | heures_declarees : 35.0 | statut_declaration : declare
-• id : INT-004 | statut : salarie | mois : 2026-11 | heures_declarees : 7.0 | statut_declaration : a_declarer
-• id : INT-005 | statut : salarie | mois : 2026-11 | heures_declarees : 7.0 | statut_declaration : declare
-• id : INT-006 | statut : vacataire | mois : 2026-11 | heures_declarees : 14.0 | statut_declaration : a_declarer
-• id : INT-007 | statut : vacataire | mois : 2026-11 | heures_declarees : 14.0 | statut_declaration : a_declarer
-• id : INT-008 | statut : vacataire | mois : 2026-11 | heures_declarees : 21.0 | statut_declaration : declare
-• id : INT-009 | statut : vacataire | mois : 2026-11 | heures_declarees : 14.0 | statut_declaration : a_declarer
-• id : INT-010 | statut : vacataire | mois : 2026-11 | heures_declarees : 21.0 | statut_declaration : declare
-• id : INT-011 | statut : vacataire | mois : 2026-11 | heures_declarees : 28.0 | statut_declaration : a_declarer
-• id : INT-012 | statut : vacataire | mois : 2026-11 | heures_declarees : 28.0 | statut_declaration : a_declarer
-• id : INT-013 | statut : vacataire | mois : 2026-11 | heures_declarees : 14.0 | statut_declaration : declare
-• id : INT-014 | statut : vacataire | mois : 2026-11 | heures_declarees : 21.0 | statut_declaration : a_declarer
-• id : INT-015 | statut : vacataire | mois : 2026-11 | heures_declarees : 28.0 | statut_declaration : declare
-• id : INT-016 | statut : vacataire | mois : 2026-11 | heures_declarees : 7.0 | statut_declaration : a_declarer
-• id : INT-017 | statut : vacataire | mois : 2026-11 | heures_declarees : 7.0 | statut_declaration : declare
-• id : INT-018 | statut : vacataire | mois : 2026-11 | heures_declarees : 7.0 | statut_declaration : declare
-• id : INT-001 | statut : salarie | mois : 2026-10 | heures_declarees : 28.0 | statut_declaration : paye
-• id : INT-002 | statut : salarie | mois : 2026-10 | heures_declarees : 7.0 | statut_declaration : paye
+
+| Identifiant | Statut | Mois | Heures déclarées | Statut declaration |
+|---|---|---|---|---|
+| INT-001 | salarie | 2026-11 | 35.0 | a_declarer |
+| INT-002 | salarie | 2026-11 | 35.0 | declare |
+| INT-003 | salarie | 2026-11 | 35.0 | declare |
+| INT-004 | salarie | 2026-11 | 7.0 | a_declarer |
+| INT-005 | salarie | 2026-11 | 7.0 | declare |
+| INT-006 | vacataire | 2026-11 | 14.0 | a_declarer |
+| INT-007 | vacataire | 2026-11 | 14.0 | a_declarer |
+| INT-008 | vacataire | 2026-11 | 21.0 | declare |
+| INT-009 | vacataire | 2026-11 | 14.0 | a_declarer |
+| INT-010 | vacataire | 2026-11 | 21.0 | declare |
+| INT-011 | vacataire | 2026-11 | 28.0 | a_declarer |
+| INT-012 | vacataire | 2026-11 | 28.0 | a_declarer |
+| INT-013 | vacataire | 2026-11 | 14.0 | declare |
+| INT-014 | vacataire | 2026-11 | 21.0 | a_declarer |
+| INT-015 | vacataire | 2026-11 | 28.0 | declare |
+| INT-016 | vacataire | 2026-11 | 7.0 | a_declarer |
+| INT-017 | vacataire | 2026-11 | 7.0 | declare |
+| INT-018 | vacataire | 2026-11 | 7.0 | declare |
+| INT-001 | salarie | 2026-10 | 28.0 | paye |
+| INT-002 | salarie | 2026-10 | 7.0 | paye |
 
 _Source : nexa.db — declarations_heures, intervenants._
 ```
@@ -124,26 +136,29 @@ _Source : nexa.db — declarations_heures, intervenants._
 Je suis une IA : vérifiez les informations importantes.
 
 Éléments du planning (20 maximum) :
-• date : 2026-12-07 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : non renseigné | modalite : distanciel | statut : prevue | module : Bureautique et outils collaboratifs
-• date : 2026-12-07 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-102 | modalite : presentiel | statut : prevue | module : Bureautique et outils collaboratifs
-• date : 2026-12-08 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : S-102 | modalite : presentiel | statut : prevue | module : Droit du numerique
-• date : 2026-12-08 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : S-301 | modalite : presentiel | statut : prevue | module : Python avance
-• date : 2026-12-08 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : non renseigné | modalite : distanciel | statut : prevue | module : Projet : creation d'un chatbot
-• date : 2026-12-08 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : non renseigné | modalite : distanciel | statut : prevue | module : Gestion de projet digital
-• date : 2026-12-08 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-101 | modalite : presentiel | statut : prevue | module : Statistiques appliquees
-• date : 2026-12-08 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : non renseigné | modalite : distanciel | statut : prevue | module : Visualisation de donnees
-• date : 2026-12-08 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-102 | modalite : presentiel | statut : prevue | module : Deep learning
-• date : 2026-12-08 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-301 | modalite : presentiel | statut : prevue | module : Strategie marketing
-• date : 2026-12-09 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : S-201 | modalite : presentiel | statut : prevue | module : Bureautique et outils collaboratifs
-• date : 2026-12-09 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : S-202 | modalite : presentiel | statut : prevue | module : Power BI
-• date : 2026-12-09 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : S-101 | modalite : presentiel | statut : prevue | module : Visualisation de donnees
-• date : 2026-12-09 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : S-102 | modalite : presentiel | statut : prevue | module : Management de projet data
-• date : 2026-12-09 | heure_debut : 09:00 | heure_fin : 12:30 | salle_id : S-302 | modalite : presentiel | statut : prevue | module : Strategie marketing
-• date : 2026-12-09 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-101 | modalite : presentiel | statut : prevue | module : Communication ecrite
-• date : 2026-12-09 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-302 | modalite : presentiel | statut : prevue | module : Programmation en Python
-• date : 2026-12-09 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-202 | modalite : presentiel | statut : prevue | module : Machine learning
-• date : 2026-12-09 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-102 | modalite : presentiel | statut : prevue | module : IA agentique et RAG
-• date : 2026-12-09 | heure_debut : 13:30 | heure_fin : 17:00 | salle_id : S-201 | modalite : presentiel | statut : prevue | module : Reseaux sociaux
+
+| Date | Début | Fin | Salle | Modalité | Statut | Module |
+|---|---|---|---|---|---|---|
+| 2026-12-07 | 09:00 | 12:30 | — | distanciel | prevue | Bureautique et outils collaboratifs |
+| 2026-12-07 | 13:30 | 17:00 | S-102 | presentiel | prevue | Bureautique et outils collaboratifs |
+| 2026-12-08 | 09:00 | 12:30 | S-102 | presentiel | prevue | Droit du numerique |
+| 2026-12-08 | 09:00 | 12:30 | S-301 | presentiel | prevue | Python avance |
+| 2026-12-08 | 09:00 | 12:30 | — | distanciel | prevue | Projet : creation d'un chatbot |
+| 2026-12-08 | 09:00 | 12:30 | — | distanciel | prevue | Gestion de projet digital |
+| 2026-12-08 | 13:30 | 17:00 | S-101 | presentiel | prevue | Statistiques appliquees |
+| 2026-12-08 | 13:30 | 17:00 | — | distanciel | prevue | Visualisation de donnees |
+| 2026-12-08 | 13:30 | 17:00 | S-102 | presentiel | prevue | Deep learning |
+| 2026-12-08 | 13:30 | 17:00 | S-301 | presentiel | prevue | Strategie marketing |
+| 2026-12-09 | 09:00 | 12:30 | S-201 | presentiel | prevue | Bureautique et outils collaboratifs |
+| 2026-12-09 | 09:00 | 12:30 | S-202 | presentiel | prevue | Power BI |
+| 2026-12-09 | 09:00 | 12:30 | S-101 | presentiel | prevue | Visualisation de donnees |
+| 2026-12-09 | 09:00 | 12:30 | S-102 | presentiel | prevue | Management de projet data |
+| 2026-12-09 | 09:00 | 12:30 | S-302 | presentiel | prevue | Strategie marketing |
+| 2026-12-09 | 13:30 | 17:00 | S-101 | presentiel | prevue | Communication ecrite |
+| 2026-12-09 | 13:30 | 17:00 | S-302 | presentiel | prevue | Programmation en Python |
+| 2026-12-09 | 13:30 | 17:00 | S-202 | presentiel | prevue | Machine learning |
+| 2026-12-09 | 13:30 | 17:00 | S-102 | presentiel | prevue | IA agentique et RAG |
+| 2026-12-09 | 13:30 | 17:00 | S-201 | presentiel | prevue | Reseaux sociaux |
 
 _Source : nexa.db — seances, modules._
 ```
@@ -160,8 +175,11 @@ _Source : nexa.db — seances, modules._
 Je suis une IA : vérifiez les informations importantes.
 
 Conflits de salle détectés :
-• date : 2026-12-15 | salle_id : S-202 | debut_a : 13:30 | fin_a : 17:00 | debut_b : 13:30 | fin_b : 17:00 | seance_a : 326 | seance_b : 600 | module_a : Ethique de l'IA | module_b : Visualisation de donnees
-• date : 2027-01-26 | salle_id : S-201 | debut_a : 09:00 | fin_a : 12:30 | debut_b : 09:00 | fin_b : 12:30 | seance_a : 349 | seance_b : 601 | module_a : Visualisation de donnees | module_b : Droit du numerique
+
+| Date | Salle | Debut a | Fin a | Debut b | Fin b | Seance a | Seance b | Module a | Module b |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | S-202 | 13:30 | 17:00 | 13:30 | 17:00 | 326 | 600 | Ethique de l'IA | Visualisation de donnees |
+| 2027-01-26 | S-201 | 09:00 | 12:30 | 09:00 | 12:30 | 349 | 601 | Visualisation de donnees | Droit du numerique |
 
 _Source : calcul Python sur nexa.db — seances, salles._
 ```
@@ -178,12 +196,15 @@ _Source : calcul Python sur nexa.db — seances, salles._
 Je suis une IA : vérifiez les informations importantes.
 
 Historique d'assiduité (sans motif) :
-• etudiant_id : ETU-0001 | type : retard | minutes_retard : 20 | justificatif_statut : aucun | date_signalement : 2026-10-14
-• etudiant_id : ETU-0001 | type : absence | minutes_retard : non renseigné | justificatif_statut : en_attente | date_signalement : 2026-09-25
-• etudiant_id : ETU-0001 | type : retard | minutes_retard : 10 | justificatif_statut : aucun | date_signalement : 2026-09-23
-• etudiant_id : ETU-0001 | type : absence | minutes_retard : non renseigné | justificatif_statut : valide | date_signalement : 2026-09-23
-• etudiant_id : ETU-0001 | type : retard | minutes_retard : 5 | justificatif_statut : aucun | date_signalement : 2026-09-16
-• etudiant_id : ETU-0001 | type : absence | minutes_retard : non renseigné | justificatif_statut : valide | date_signalement : 2026-09-09
+
+| Étudiant | Type | Retard (min) | Justificatif | Date signalement |
+|---|---|---|---|---|
+| ETU-0001 | retard | 20 | aucun | 2026-10-14 |
+| ETU-0001 | absence | — | en_attente | 2026-09-25 |
+| ETU-0001 | retard | 10 | aucun | 2026-09-23 |
+| ETU-0001 | absence | — | valide | 2026-09-23 |
+| ETU-0001 | retard | 5 | aucun | 2026-09-16 |
+| ETU-0001 | absence | — | valide | 2026-09-09 |
 
 _Source : nexa.db — absences._
 ```
@@ -200,18 +221,21 @@ _Source : nexa.db — absences._
 Je suis une IA : vérifiez les informations importantes.
 
 Notes et évaluations :
-• etudiant : ETU-0001 | module_id : MOD-01 | type_eval : projet | note : 15.4 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-02 | type_eval : projet | note : 11.3 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-03 | type_eval : projet | note : 15.9 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-04 | type_eval : projet | note : 11.5 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-05 | type_eval : projet | note : 9.2 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-06 | type_eval : projet | note : 14.0 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-01 | type_eval : controle | note : 14.3 | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-02 | type_eval : controle | note : non renseigné | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-03 | type_eval : controle | note : 19.3 | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-04 | type_eval : controle | note : 14.7 | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-05 | type_eval : controle | note : 7.0 | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-06 | type_eval : controle | note : 12.4 | coefficient : 1.0 | date_eval : 2026-11-12
+
+| Etudiant | Module | Évaluation | Note | Coefficient | Date eval |
+|---|---|---|---|---|---|
+| ETU-0001 | MOD-01 | projet | 15.4 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-02 | projet | 11.3 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-03 | projet | 15.9 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-04 | projet | 11.5 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-05 | projet | 9.2 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-06 | projet | 14.0 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-01 | controle | 14.3 | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-02 | controle | — | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-03 | controle | 19.3 | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-04 | controle | 14.7 | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-05 | controle | 7.0 | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-06 | controle | 12.4 | 1.0 | 2026-11-12 |
 
 _Source : nexa.db — notes, modules._
 
@@ -229,19 +253,23 @@ _Source : docs/evaluations_rattrapages.md pour les règles de calcul._
 ```text
 Je suis une IA : vérifiez les informations importantes.
 
-Suivi alternance / stage :\n• etudiant_id : ETU-0069 | type : alternance | date_debut : 2026-10-18 | date_fin : 2028-10-17 | convention_statut : a_relancer | visite_tuteur_date : non renseigné | secteur : Banque | ville : Bordeaux
-• etudiant_id : ETU-0078 | type : alternance | date_debut : 2026-10-17 | date_fin : 2028-10-16 | convention_statut : en_attente | visite_tuteur_date : non renseigné | secteur : Energie | ville : Nantes
-• etudiant_id : ETU-0077 | type : stage | date_debut : 2026-10-16 | date_fin : 2027-02-13 | convention_statut : en_attente | visite_tuteur_date : non renseigné | secteur : Energie | ville : Paris
-• etudiant_id : ETU-0087 | type : alternance | date_debut : 2026-10-11 | date_fin : 2027-04-09 | convention_statut : en_attente | visite_tuteur_date : non renseigné | secteur : Conseil | ville : Bordeaux
-• etudiant_id : ETU-0112 | type : alternance | date_debut : 2026-10-08 | date_fin : 2027-04-06 | convention_statut : a_relancer | visite_tuteur_date : 2026-11-28 | secteur : Sante (SI) | ville : Bordeaux
-• etudiant_id : ETU-0039 | type : alternance | date_debut : 2026-10-04 | date_fin : 2027-04-02 | convention_statut : en_attente | visite_tuteur_date : non renseigné | secteur : Banque | ville : Bordeaux
-• etudiant_id : ETU-0049 | type : alternance | date_debut : 2026-10-01 | date_fin : 2027-10-01 | convention_statut : en_attente | visite_tuteur_date : 2026-12-27 | secteur : Banque | ville : Lille
-• etudiant_id : ETU-0136 | type : alternance | date_debut : 2026-10-01 | date_fin : 2027-03-30 | convention_statut : a_relancer | visite_tuteur_date : non renseigné | secteur : Sante (SI) | ville : Bordeaux
-• etudiant_id : ETU-0043 | type : alternance | date_debut : 2026-09-19 | date_fin : 2027-03-18 | convention_statut : en_attente | visite_tuteur_date : non renseigné | secteur : Banque | ville : Lille
-• etudiant_id : ETU-0055 | type : alternance | date_debut : 2026-09-11 | date_fin : 2028-09-10 | convention_statut : en_attente | visite_tuteur_date : 2026-11-28 | secteur : Energie | ville : Paris
-• etudiant_id : ETU-0051 | type : alternance | date_debut : 2026-09-08 | date_fin : 2028-09-07 | convention_statut : en_attente | visite_tuteur_date : non renseigné | secteur : Banque | ville : Toulouse
-• etudiant_id : ETU-0137 | type : alternance | date_debut : 2026-09-06 | date_fin : 2027-03-05 | convention_statut : a_relancer | visite_tuteur_date : 2026-11-13 | secteur : Industrie | ville : Bordeaux
-• etudiant_id : ETU-0101 | type : alternance | date_debut : 2026-09-04 | date_fin : 2027-09-04 | convention_statut : en_attente | visite_tuteur_date : non renseigné | secteur : Banque | ville : Bordeaux
+Suivi alternance / stage :
+
+| Étudiant | Type | Début | Fin | Convention | Visite tuteur date | Secteur | Ville |
+|---|---|---|---|---|---|---|---|
+| ETU-0069 | alternance | 2026-10-18 | 2028-10-17 | a_relancer | — | Banque | Bordeaux |
+| ETU-0078 | alternance | 2026-10-17 | 2028-10-16 | en_attente | — | Energie | Nantes |
+| ETU-0077 | stage | 2026-10-16 | 2027-02-13 | en_attente | — | Energie | Paris |
+| ETU-0087 | alternance | 2026-10-11 | 2027-04-09 | en_attente | — | Conseil | Bordeaux |
+| ETU-0112 | alternance | 2026-10-08 | 2027-04-06 | a_relancer | 2026-11-28 | Sante (SI) | Bordeaux |
+| ETU-0039 | alternance | 2026-10-04 | 2027-04-02 | en_attente | — | Banque | Bordeaux |
+| ETU-0049 | alternance | 2026-10-01 | 2027-10-01 | en_attente | 2026-12-27 | Banque | Lille |
+| ETU-0136 | alternance | 2026-10-01 | 2027-03-30 | a_relancer | — | Sante (SI) | Bordeaux |
+| ETU-0043 | alternance | 2026-09-19 | 2027-03-18 | en_attente | — | Banque | Lille |
+| ETU-0055 | alternance | 2026-09-11 | 2028-09-10 | en_attente | 2026-11-28 | Energie | Paris |
+| ETU-0051 | alternance | 2026-09-08 | 2028-09-07 | en_attente | — | Banque | Toulouse |
+| ETU-0137 | alternance | 2026-09-06 | 2027-03-05 | a_relancer | 2026-11-13 | Industrie | Bordeaux |
+| ETU-0101 | alternance | 2026-09-04 | 2027-09-04 | en_attente | — | Banque | Bordeaux |
 
 _Source : nexa.db — alternances, entreprises._
 ```
@@ -258,11 +286,14 @@ _Source : nexa.db — alternances, entreprises._
 Je suis une IA : vérifiez les informations importantes.
 
 Demandes administratives :
-• type : attestation_scolarite | statut : en_cours | nombre : 8
-• type : certificat_assiduite | statut : en_cours | nombre : 7
-• type : changement_groupe | statut : en_cours | nombre : 16
-• type : convention_stage | statut : en_cours | nombre : 8
-• type : releve_notes | statut : en_cours | nombre : 5
+
+| Type | Statut | Nombre |
+|---|---|---|
+| attestation_scolarite | en_cours | 8 |
+| certificat_assiduite | en_cours | 7 |
+| changement_groupe | en_cours | 16 |
+| convention_stage | en_cours | 8 |
+| releve_notes | en_cours | 5 |
 
 _Source : nexa.db — demandes._
 
@@ -281,12 +312,15 @@ _Source : docs/demandes_administratives.md._
 Je suis une IA : vérifiez les informations importantes.
 
 Salles et capacités :
-• id : S-101 | etage : 1 | capacite : 30 | equipement : videoprojecteur
-• id : S-102 | etage : 1 | capacite : 30 | equipement : videoprojecteur
-• id : S-201 | etage : 2 | capacite : 24 | equipement : postes informatiques, videoprojecteur
-• id : S-202 | etage : 2 | capacite : 24 | equipement : postes informatiques, videoprojecteur
-• id : S-301 | etage : 3 | capacite : 40 | equipement : amphi, micro, videoprojecteur
-• id : S-302 | etage : 3 | capacite : 16 | equipement : salle de reunion, ecran
+
+| Identifiant | Etage | Capacité | Equipement |
+|---|---|---|---|
+| S-101 | 1 | 30 | videoprojecteur |
+| S-102 | 1 | 30 | videoprojecteur |
+| S-201 | 2 | 24 | postes informatiques, videoprojecteur |
+| S-202 | 2 | 24 | postes informatiques, videoprojecteur |
+| S-301 | 3 | 40 | amphi, micro, videoprojecteur |
+| S-302 | 3 | 16 | salle de reunion, ecran |
 
 _Source : nexa.db — salles._
 
@@ -329,16 +363,19 @@ Toute absence doit être signalée à la scolarité le jour même. Le justificat
 Je suis une IA : vérifiez les informations importantes.
 
 Demandes administratives :
-• type : attestation_scolarite | statut : en_cours | nombre : 8
-• type : attestation_scolarite | statut : traitee | nombre : 25
-• type : certificat_assiduite | statut : en_cours | nombre : 7
-• type : certificat_assiduite | statut : traitee | nombre : 21
-• type : changement_groupe | statut : en_cours | nombre : 16
-• type : changement_groupe | statut : traitee | nombre : 27
-• type : convention_stage | statut : en_cours | nombre : 8
-• type : convention_stage | statut : traitee | nombre : 18
-• type : releve_notes | statut : en_cours | nombre : 5
-• type : releve_notes | statut : traitee | nombre : 25
+
+| Type | Statut | Nombre |
+|---|---|---|
+| attestation_scolarite | en_cours | 8 |
+| attestation_scolarite | traitee | 25 |
+| certificat_assiduite | en_cours | 7 |
+| certificat_assiduite | traitee | 21 |
+| changement_groupe | en_cours | 16 |
+| changement_groupe | traitee | 27 |
+| convention_stage | en_cours | 8 |
+| convention_stage | traitee | 18 |
+| releve_notes | en_cours | 5 |
+| releve_notes | traitee | 25 |
 
 _Source : nexa.db — demandes._
 
@@ -368,18 +405,21 @@ Délai de traitement : 5 jours ouvrés. Le relevé n'est délivré qu'après la 
 Je suis une IA : vérifiez les informations importantes.
 
 Notes et évaluations :
-• etudiant : ETU-0001 | module_id : MOD-01 | type_eval : projet | note : 15.4 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-02 | type_eval : projet | note : 11.3 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-03 | type_eval : projet | note : 15.9 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-04 | type_eval : projet | note : 11.5 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-05 | type_eval : projet | note : 9.2 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-06 | type_eval : projet | note : 14.0 | coefficient : 2.0 | date_eval : 2026-12-03
-• etudiant : ETU-0001 | module_id : MOD-01 | type_eval : controle | note : 14.3 | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-02 | type_eval : controle | note : non renseigné | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-03 | type_eval : controle | note : 19.3 | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-04 | type_eval : controle | note : 14.7 | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-05 | type_eval : controle | note : 7.0 | coefficient : 1.0 | date_eval : 2026-11-12
-• etudiant : ETU-0001 | module_id : MOD-06 | type_eval : controle | note : 12.4 | coefficient : 1.0 | date_eval : 2026-11-12
+
+| Etudiant | Module | Évaluation | Note | Coefficient | Date eval |
+|---|---|---|---|---|---|
+| ETU-0001 | MOD-01 | projet | 15.4 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-02 | projet | 11.3 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-03 | projet | 15.9 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-04 | projet | 11.5 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-05 | projet | 9.2 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-06 | projet | 14.0 | 2.0 | 2026-12-03 |
+| ETU-0001 | MOD-01 | controle | 14.3 | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-02 | controle | — | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-03 | controle | 19.3 | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-04 | controle | 14.7 | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-05 | controle | 7.0 | 1.0 | 2026-11-12 |
+| ETU-0001 | MOD-06 | controle | 12.4 | 1.0 | 2026-11-12 |
 
 _Source : nexa.db — notes, modules._
 
