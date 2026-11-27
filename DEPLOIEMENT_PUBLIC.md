@@ -30,4 +30,4 @@ Le projet est préparé pour Render via `render.yaml` et `Procfile`. Hugging Fac
 - Copier l'URL réellement fournie dans `LISEZMOI.md` et dans le dossier PDF.
 
 ## Statut véridique
-**Non déployé à ce stade.** La configuration et les fichiers de déploiement sont présents, mais la création du service et l'obtention d'une URL nécessitent une action authentifiée sur le compte Render de KOUAME KONAN. Aucune URL publique fictive n'est fournie. L'offre gratuite peut mettre le service en veille après inactivité ; vérifier les conditions affichées par Render au moment du déploiement.
+**Déployé sur Render (offre gratuite) le 27 novembre 2026.** Adresse publique : https://nexa-assistant-kouame-konan.onrender.com — dépôt : https://github.com/Cheikhcisse1/NEXA-KOUAME-KONAN. Le service fonctionne sans clé API (mode local déterministe) ; une clé Anthropic peut être ajoutée dans les variables secrètes Render (`ANTHROPIC_API_KEY`). L'offre gratuite met le service en veille après 15 min d'inactivité : ouvrir l'adresse avant la correction.

@@ -1,5 +1,8 @@
 # NEXA Digital School — Assistant administratif IA
 
+**Application en ligne : https://nexa-assistant-kouame-konan.onrender.com**  
+**Dépôt GitHub : https://github.com/Cheikhcisse1/NEXA-KOUAME-KONAN**
+
 **Auteur : KOUAME KONAN** · Projet individuel · M2 Data & IA · BC3
 
 ## 1. Objet
@@ -42,7 +45,7 @@ python generer_recette.py
 La suite comprend au moins 15 tests, des tests avec faux LLM sans clé et des tests de droits. Le jeu de recette de 15 questions est fourni en CSV et Markdown. Exécuter `generer_recette.py` pour recalculer les résultats sur la base présente.
 
 ## 7. Déploiement
-Un manifeste `render.yaml` et un `Procfile` sont fournis pour Render (Hugging Face Spaces exclu). Déployer le dépôt sur Render en choisissant le service Web et vérifier l'URL publique après démarrage. L'URL publique doit être ajoutée ici après déploiement : **À RENSEIGNER APRÈS DÉPLOIEMENT**.
+Un manifeste `render.yaml` et un `Procfile` sont fournis pour Render (Hugging Face Spaces exclu). Déployer le dépôt sur Render en choisissant le service Web et vérifier l'URL publique après démarrage. L'URL publique doit être ajoutée ici après déploiement : **https://nexa-assistant-kouame-konan.onrender.com** (offre gratuite Render : premier chargement d'environ 1 min après une période d'inactivité).
 
 ## 8. Sécurité et limites
 Les données du kit sont fictives. Ne jamais déposer de données personnelles réelles ni de clé API dans le dépôt. Copier `.env.example` vers `.env` localement uniquement ; définir `ANTHROPIC_API_KEY` dans les variables secrètes de l'hébergeur. `.env` est ignoré par Git. SQL est limité à SELECT, lecture seule et 20 lignes. Les réponses importantes doivent être vérifiées. Les courriers sont des brouillons à valider par un humain. Aucun envoi automatique n'est implémenté.
