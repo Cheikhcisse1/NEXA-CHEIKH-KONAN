@@ -1,6 +1,6 @@
 # DOSSIER DE PROJET — NEXA DIGITAL SCHOOL
 
-**Auteur : KOUAME KONAN** · Projet individuel · M2 Data & IA · BC3 / RNCP 41813  
+**Auteur : Cheikh KONAN** · Projet individuel · M2 Data & IA · BC3 / RNCP 41813  
 **Version :** prototype pédagogique · **Date métier du kit :** lundi 7 décembre 2026  
 **Application publique :** à compléter après déploiement Render (non publiée à ce stade).
 
@@ -80,4 +80,4 @@ Déploiement : `render.yaml` et `Procfile` sont fournis pour Render ; Hugging Fa
 
 Limites : interprétation du langage naturel par règles et LLM facultatif ; données figées ; absence d'authentification ; résultats plafonnés à 20 lignes ; procédures fictives ; pas d'action d'écriture. Suites possibles : authentification SSO, journalisation centralisée sans contenu, tests de charge, monitoring, validation métier et sauvegardes.
 
-**Contribution individuelle :** KOUAME KONAN — cadrage, conception, développement, tests, recette, documentation et préparation du déploiement (100 %).
+**Contribution individuelle :** Cheikh KONAN — cadrage, conception, développement, tests, recette, documentation et préparation du déploiement (100 %).

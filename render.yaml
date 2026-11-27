@@ -1,7 +1,7 @@
 # Déploiement gratuit sur Render : New > Blueprint > ce dépôt.
 services:
   - type: web
-    name: nexa-assistant-kouame-konan
+    name: cheikh-konan
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
