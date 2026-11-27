@@ -32,9 +32,28 @@ def _month(q):
 
 def _source(text): return f"\n\n_Source : {text}._"
 
+_ENTETES = {"id": "Identifiant", "etudiant_id": "Étudiant", "intervenant_id": "Intervenant", "module_id": "Module",
+            "salle_id": "Salle", "promotion_id": "Promotion", "heure_debut": "Début", "heure_fin": "Fin",
+            "date_debut": "Début", "date_fin": "Fin", "date_fin_contrat": "Fin de contrat", "intitule": "Intitulé",
+            "modalite": "Modalité", "effectif": "Effectif", "capacite": "Capacité", "statut": "Statut",
+            "justificatif_statut": "Justificatif", "dossier_statut": "Dossier", "type_eval": "Évaluation",
+            "minutes_retard": "Retard (min)", "convention_statut": "Convention", "date_demande": "Demandé le",
+            "heures_declarees": "Heures déclarées", "solde_restant": "Solde (€)", "echeance_prochaine": "Échéance"}
+
+
+def _cellule(v):
+    if v is None or v == "": return "—"
+    return str(v).replace("|", "/").replace("\n", " ")
+
+
 def _fmt(rows):
+    """Résultats SQL en tableau Markdown lisible (une ligne par enregistrement)."""
     if not rows: return "Aucun résultat trouvé dans la base pour ces critères."
-    return "\n".join("• " + " | ".join(f"{k} : {v if v is not None else 'non renseigné'}" for k,v in r.items()) for r in rows)
+    cols = list(rows[0].keys())
+    entete = "| " + " | ".join(_ENTETES.get(c, c.replace("_", " ").capitalize()) for c in cols) + " |"
+    sep = "|" + "---|" * len(cols)
+    lignes = ["| " + " | ".join(_cellule(r.get(c)) for c in cols) + " |" for r in rows]
+    return "\n" + "\n".join([entete, sep] + lignes)
 
 class Agent:
     def __init__(self, llm=None): self.llm = llm or LLMClient()
@@ -92,7 +111,7 @@ class Agent:
             elif len(parts) < MAX_AGENT_TURNS and any(w in q for w in ["dossier incomplet", "dossiers incomplets", "dossiers étudiants incomplets", "dossiers etudiants incomplets", "pièces manquantes", "pieces manquantes"]):
                 tool_name="sql_query"
                 rows=sql_query(profile,"SELECT id,promotion_id,dossier_statut FROM etudiants WHERE dossier_statut NOT IN ('complet','complete') ORDER BY id LIMIT 20")
-                parts.append("Dossiers étudiants incomplets :\\n"+_fmt(rows)+_source("nexa.db — etudiants"))
+                parts.append("Dossiers étudiants incomplets :\n"+_fmt(rows)+_source("nexa.db — etudiants"))
             # 2. Intervenants et heures
             if len(parts) < MAX_AGENT_TURNS and ("intervenants" in domain_hints or any(w in q for w in ["intervenant", "contrat", "vacataire", "déclaré ses heures", "declaration d'heures", "déclaration d'heures", "déclarations d'heures", "heures de novembre"])):
                 tool_name="sql_query"
@@ -115,7 +134,7 @@ class Agent:
                     parts.append("Historique d'assiduité (sans motif) :\n"+_fmt(rows)+_source("nexa.db — absences"))
                 elif "justificatif" in q and any(w in q for w in ["attente", "en attente", "non traité", "non traite"]):
                     rows=sql_query(profile,"SELECT etudiant_id,type,justificatif_statut,date_signalement FROM absences WHERE justificatif_statut='en_attente' ORDER BY date_signalement LIMIT 20")
-                    parts.append("Justificatifs en attente :\\n"+_fmt(rows)+_source("nexa.db — absences"))
+                    parts.append("Justificatifs en attente :\n"+_fmt(rows)+_source("nexa.db — absences"))
                 elif any(w in q for w in ["seuil", "avertissement", "atteint"]):
                     rows=attendance_alerts(profile,month)
                     parts.append("Alertes calculées :\n"+_fmt(rows)+_source("calcul Python sur absences + docs/reglement_assiduite.md"))
@@ -142,10 +161,10 @@ class Agent:
                 tool_name="sql_query"
                 if any(w in q for w in ["visite", "tuteur"]):
                     rows=sql_query(profile,"SELECT etudiant_id,date_debut,visite_tuteur_date,convention_statut FROM alternances WHERE visite_tuteur_date IS NULL AND date(date_debut,'+60 days') < date(?) ORDER BY date_debut LIMIT 20",(DATE_REFERENCE,))
-                    parts.append("Visites de tuteur à organiser :\\n"+_fmt(rows)+_source("calcul de délai + nexa.db — alternances"))
+                    parts.append("Visites de tuteur à organiser :\n"+_fmt(rows)+_source("calcul de délai + nexa.db — alternances"))
                 else:
                     rows=sql_query(profile,"SELECT a.etudiant_id,a.type,a.date_debut,a.date_fin,a.convention_statut,a.visite_tuteur_date,e.secteur,e.ville FROM alternances a JOIN entreprises e ON e.id=a.entreprise_id WHERE a.convention_statut IN ('en_attente','a_relancer') ORDER BY a.date_debut DESC LIMIT 20") if any(w in q for w in ["attente", "relancer", "retard"]) else sql_query(profile,"SELECT a.etudiant_id,a.type,a.date_debut,a.date_fin,a.convention_statut,a.visite_tuteur_date,e.secteur,e.ville FROM alternances a JOIN entreprises e ON e.id=a.entreprise_id ORDER BY a.date_debut DESC LIMIT 20")
-                    parts.append("Suivi alternance / stage :\\n"+_fmt(rows)+_source("nexa.db — alternances, entreprises"))
+                    parts.append("Suivi alternance / stage :\n"+_fmt(rows)+_source("nexa.db — alternances, entreprises"))
             # 7. Demandes administratives
             if len(parts) < MAX_AGENT_TURNS and ("demandes" in domain_hints or any(w in q for w in ["demande", "attestation", "relevé", "releve", "certificat"])):
                 tool_name="sql_query"

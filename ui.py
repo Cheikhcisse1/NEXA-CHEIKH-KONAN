@@ -1,4 +1,4 @@
-"""Interface Gradio professionnelle de NEXA Digital School."""
+"""Interface Gradio de NEXA Digital School : thème clair et sobre, profil à gauche, conversation au centre."""
 from pathlib import Path
 import logging
 import os
@@ -9,53 +9,89 @@ from config import PROFILES
 
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = BASE_DIR / "assets"
-HERO_IMAGE = ASSETS_DIR / "nexa_hero.webp"
 AVATAR_IMAGE = ASSETS_DIR / "nexa_avatar.png"
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(name)s %(message)s",
-)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("nexa.ui")
 agent = Agent()
 
+# Une question type par thématique (exigence D1 : au moins 6 exemples cliquables)
 EXAMPLES = [
-    ["Combien d'étudiants y a-t-il par promotion ?"],
-    ["Quels intervenants ont des contrats qui se terminent bientôt ?"],
-    ["Affiche les prochaines séances du planning."],
-    ["Quelle est la situation des absences de ETU-0001 ?"],
-    ["Quelles sont les notes de ETU-0001 et que dit la règle de validation ?"],
-    ["Quelles conventions d'alternance sont en attente ?"],
-    ["Combien de demandes administratives sont en cours ?"],
-    ["Y a-t-il des conflits de salle ?"],
+    ("🎓 Étudiants", "Combien d'étudiants y a-t-il par promotion ?"),
+    ("👥 Intervenants", "Quels intervenants ont des contrats qui se terminent bientôt ?"),
+    ("🗓️ Planning", "Affiche les prochaines séances du planning."),
+    ("📄 Absences", "Quelle est la situation des absences de ETU-0001 ?"),
+    ("📊 Notes", "Quelles sont les notes de ETU-0001 et que dit la règle de validation ?"),
+    ("🤝 Alternance", "Quelles conventions d'alternance sont en attente ?"),
+    ("📨 Demandes", "Combien de demandes administratives sont en cours ?"),
+    ("🏫 Salles", "Y a-t-il des conflits de salle ?"),
 ]
 
+DROITS_PROFIL = {
+    "Direction": "Accès à toutes les données de l'école.",
+    "Scolarité": "Étudiants, absences, notes, demandes, alternances. Pas de contrats intervenants.",
+    "Ressources humaines": "Intervenants, contrats et heures déclarées. Pas de notes ni d'absences.",
+    "Planning": "Séances, salles et modules. Pas de données individuelles d'étudiants.",
+    "Assistant pédagogique": "Planning et absences. Pas de notes ni de données financières.",
+}
+
+# Force le thème clair, même si le navigateur est en mode sombre (évite les textes illisibles).
+HEAD = """
+<script>
+(function () {
+  const u = new URL(window.location.href);
+  if (u.searchParams.get('__theme') !== 'light') {
+    u.searchParams.set('__theme', 'light');
+    window.location.replace(u.toString());
+  }
+})();
+</script>
+"""
+
 CSS = r"""
-:root { --nexa-purple:#5b21b6; --nexa-violet:#7c3aed; --nexa-ink:#172033; --nexa-muted:#64748b; }
-.gradio-container { max-width: 1440px !important; margin: 0 auto !important; background: #f7f8fc !important; }
-#nexa-header { border: 1px solid #e8e7f2; border-radius: 22px; background: linear-gradient(120deg,#17113b 0%,#30206d 54%,#5b21b6 100%); color: white; padding: 22px 26px; margin-bottom: 16px; box-shadow: 0 12px 32px rgba(48,32,109,.14); }
-#nexa-header .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.14em; font-size:14px; }
-#nexa-header .brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg,#a78bfa,#7c3aed); font-size:18px; }
-#nexa-header h1 { color:white; font-size:clamp(25px,3vw,38px); line-height:1.12; margin:17px 0 8px; }
-#nexa-header p { color:#e4ddff; max-width:650px; margin:0; font-size:14px; line-height:1.6; }
-#header-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; }
-#header-tags span { border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.09); border-radius:99px; padding:6px 11px; color:#f4f0ff; font-size:11px; }
-#hero-image { border-radius:18px !important; overflow:hidden; border:1px solid rgba(255,255,255,.15); }
-#hero-image img { object-fit:cover !important; }
-.panel { background:white; border:1px solid #e8eaf2; border-radius:18px; padding:16px; box-shadow:0 4px 18px rgba(31,41,55,.035); }
-.panel-title { color:#1e1b4b; font-size:14px; font-weight:800; margin:0 0 4px; }
-.panel-subtitle { color:#64748b; font-size:12px; line-height:1.5; margin:0 0 12px; }
-#profile-panel, #chat-panel { border:1px solid #e7e8f0; border-radius:18px; background:white; box-shadow:0 5px 22px rgba(31,41,55,.04); }
-#chat-panel { padding:14px; }
-#chatbot { border:0 !important; }
-#chatbot .message { border-radius:16px !important; }
-#message-box textarea { border-radius:14px !important; }
-.primary-btn button { background:linear-gradient(110deg,#6d28d9,#7c3aed) !important; border:0 !important; }
-.secondary-btn button { border-radius:12px !important; }
-#footer-note { color:#64748b; font-size:11px; text-align:center; padding:12px 0 4px; }
-#quick-examples button { border-radius:12px !important; border:1px solid #e6e4f0 !important; background:#faf9ff !important; }
-#quick-examples button:hover { border-color:#a78bfa !important; background:#f4f0ff !important; }
-@media (max-width: 800px) { #nexa-header { padding:18px; } #hero-image { min-height:130px; } }
+:root { --nexa:#5b21b6; --nexa-2:#7c3aed; --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f7fb; }
+body, .gradio-container { background: var(--bg) !important; }
+.gradio-container { max-width: 1280px !important; margin: 0 auto !important; padding: 16px 20px !important; }
+footer { display: none !important; }
+
+/* En-tête compact */
+#topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+          background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+#topbar .brand { display:flex; align-items:center; gap:12px; }
+#topbar .logo { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; color:#fff;
+                font-weight:800; font-size:18px; background:linear-gradient(135deg,var(--nexa),var(--nexa-2)); }
+#topbar .title { font-size:17px; font-weight:700; color:var(--ink); line-height:1.2; }
+#topbar .subtitle { font-size:12.5px; color:var(--muted); }
+#topbar .badge { font-size:12px; font-weight:600; color:#5b21b6; background:#f3efff; border:1px solid #e4dbff;
+                 border-radius:999px; padding:6px 12px; white-space:nowrap; }
+
+/* Barre latérale */
+#sidebar { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px !important; gap:14px; }
+.side-title { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0; }
+#droits { font-size:13px; line-height:1.5; color:#374151; background:#f9fafb; border:1px solid var(--line);
+          border-radius:10px; padding:10px 12px; }
+#droits b { color:var(--nexa); }
+.domaines { display:flex; flex-wrap:wrap; gap:6px; }
+.domaines span { font-size:12px; color:#374151; background:#f3f4f6; border-radius:8px; padding:5px 9px; }
+.avert { font-size:12px; line-height:1.5; color:#6b7280; border-top:1px solid var(--line); padding-top:12px; }
+
+/* Zone de conversation */
+#main { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px !important; gap:12px; }
+#chatbot { border:1px solid var(--line) !important; border-radius:12px !important; background:#fcfcfd !important; }
+#chatbot .message { font-size:14.5px !important; line-height:1.6 !important; }
+#chatbot .message-wrap .bot, #chatbot .message.bot { max-width:100% !important; width:100% !important; }
+#chatbot table { font-size:13px !important; width:auto !important; border-collapse:collapse !important; display:block; overflow-x:auto; }
+#chatbot th, #chatbot td { white-space:nowrap !important; padding:6px 10px !important; border-bottom:1px solid var(--line) !important; text-align:left !important; }
+#chatbot th { background:#f5f3ff !important; color:#4c1d95 !important; font-weight:600 !important; }
+#message-box textarea { font-size:14.5px !important; border-radius:10px !important; }
+#send-btn { background:linear-gradient(135deg,var(--nexa),var(--nexa-2)) !important; color:#fff !important;
+            border:0 !important; border-radius:10px !important; font-weight:600 !important; }
+.ex-label { font-size:12px; font-weight:600; color:var(--muted); margin:4px 0 0; }
+.ex-btn { font-size:12.5px !important; font-weight:500 !important; color:#374151 !important; background:#fff !important;
+          border:1px solid var(--line) !important; border-radius:999px !important; box-shadow:none !important; }
+.ex-btn:hover { border-color:#c4b5fd !important; background:#f5f3ff !important; color:var(--nexa) !important; }
+#footer-note { color:var(--muted); font-size:11.5px; text-align:center; padding:6px 0 0; line-height:1.6; }
+@media (max-width: 860px) { .gradio-container { padding:10px !important; } }
 """
 
 
@@ -77,97 +113,89 @@ def respond(message, history, profile):
 def clear_conversation():
     return [], ""
 
-with gr.Blocks(
-    title="NEXA | Assistant administratif",
-    fill_width=True,
-) as demo:
-    with gr.Row(equal_height=True):
-        with gr.Column(scale=6, min_width=320):
-            gr.HTML("""
-            <section id="nexa-header">
-              <div class="brand"><span class="brand-mark">N</span><span>NEXA DIGITAL SCHOOL</span></div>
-              <h1>Votre assistant administratif,<br>plus simple et plus intelligent.</h1>
-              <p>Un point d'accès unique pour interroger les données de l'école, retrouver les procédures et préparer vos actions administratives.</p>
-              <div id="header-tags"><span>✦ Assistant IA</span><span>⌁ 8 domaines métier</span><span>◈ Accès par profil</span></div>
-            </section>
-            """)
-        with gr.Column(scale=5, min_width=280):
-            if HERO_IMAGE.exists():
-                gr.Image(
-                    value=str(HERO_IMAGE), label=None, show_label=False,
-                    interactive=False, container=False, height=222,
-                    elem_id="hero-image",
-                )
-            else:
-                gr.HTML('<div class="panel"><b>NEXA Digital School</b><p>Assistant administratif intelligent</p></div>')
+
+def droits_html(profile):
+    return f"<div id='droits'><b>{profile}</b><br>{DROITS_PROFIL.get(profile, '')}</div>"
+
+
+def changer_profil(profile):
+    """Changer de profil vide la conversation : aucune donnée d'un profil ne reste visible pour un autre."""
+    return droits_html(profile), [], ""
+
+
+with gr.Blocks(title="NEXA | Assistant administratif") as demo:
+    gr.HTML("""
+    <header id="topbar">
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <div class="title">NEXA — Assistant administratif</div>
+          <div class="subtitle">NEXA Digital School · données de l'école et procédures, avec sources citées</div>
+        </div>
+      </div>
+      <span class="badge">✦ Vous échangez avec une IA · vérifiez les informations importantes</span>
+    </header>
+    """)
 
     with gr.Row(equal_height=False):
-        with gr.Column(scale=3, min_width=250):
-            with gr.Group(elem_id="profile-panel"):
-                gr.HTML('<div class="panel-title">Espace de travail</div><div class="panel-subtitle">Sélectionnez votre profil pour appliquer les autorisations correspondantes.</div>')
-                profile = gr.Dropdown(
-                    choices=PROFILES, value="Direction", label="Profil utilisateur",
-                    info="Les droits sont contrôlés côté serveur.", interactive=True,
-                )
-                gr.Markdown("**Domaines disponibles**")
-                gr.HTML("""
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 14px">
-                  <div class="panel" style="padding:10px"><div style="font-size:20px">🎓</div><b style="font-size:12px">Étudiants</b></div>
-                  <div class="panel" style="padding:10px"><div style="font-size:20px">👥</div><b style="font-size:12px">Intervenants</b></div>
-                  <div class="panel" style="padding:10px"><div style="font-size:20px">🗓️</div><b style="font-size:12px">Planning</b></div>
-                  <div class="panel" style="padding:10px"><div style="font-size:20px">📄</div><b style="font-size:12px">Absences &amp; dossiers</b></div>
-                  <div class="panel" style="padding:10px"><div style="font-size:20px">📊</div><b style="font-size:12px">Notes &amp; qualité</b></div>
-                  <div class="panel" style="padding:10px"><div style="font-size:20px">🤝</div><b style="font-size:12px">Alternance</b></div>
-                </div>
-                <div style="padding:12px;border-radius:12px;background:#f5f3ff;color:#4c1d95;font-size:12px;line-height:1.5">
-                  <b>Confidentialité active</b><br>Les données affichées dépendent du profil sélectionné. Les demandes non autorisées sont refusées.
-                </div>
-                """)
-                reset = gr.Button("↺  Réinitialiser la conversation", variant="secondary", elem_classes="secondary-btn")
-        with gr.Column(scale=7, min_width=360):
-            with gr.Group(elem_id="chat-panel"):
-                with gr.Row():
-                    with gr.Column(scale=7):
-                        gr.Markdown("### 💬  Conversation avec NEXA")
-                        gr.Markdown("<span style='color:#64748b;font-size:12px'>Posez votre question en langage naturel. Les réponses indiquent leurs sources.</span>")
-                    with gr.Column(scale=2, min_width=110):
-                        gr.HTML('<div style="text-align:right;padding-top:8px"><span style="background:#ecfdf5;color:#047857;border-radius:99px;padding:7px 10px;font-size:11px;font-weight:700">● Assistant prêt</span></div>')
-                chat = gr.Chatbot(
-                    label="Conversation", height=490,
-                    elem_id="chatbot", buttons=["copy", "copy_all"],
-                    avatar_images=(None, str(AVATAR_IMAGE) if AVATAR_IMAGE.exists() else None),
-                    placeholder="<div style='text-align:center;padding:30px'><div style='font-size:38px'>✦</div><b>Bonjour, je suis NEXA.</b><br><span style='color:#64748b'>Comment puis-je vous aider aujourd’hui ?</span></div>",
-                )
-                with gr.Row():
-                    msg = gr.Textbox(
-                        placeholder="Ex. : Quels justificatifs sont en attente pour ETU-0001 ?",
-                        label="Votre message", lines=2, scale=8, elem_id="message-box",
-                    )
-                    send = gr.Button("Envoyer  ➤", variant="primary", scale=1, min_width=110, elem_classes="primary-btn")
-                with gr.Row():
-                    clear = gr.Button("Effacer l’historique", variant="secondary", size="sm")
-                    gr.Markdown("<div style='text-align:right;color:#94a3b8;font-size:11px;padding-top:8px'>Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne</div>")
+        with gr.Column(scale=1, min_width=260, elem_id="sidebar"):
+            gr.HTML("<p class='side-title'>Profil</p>")
+            profile = gr.Dropdown(choices=PROFILES, value="Direction", show_label=False, interactive=True,
+                                  container=False)
+            droits = gr.HTML(droits_html("Direction"))
+            gr.HTML("""
+            <p class='side-title'>Domaines couverts</p>
+            <div class="domaines">
+              <span>Étudiants</span><span>Intervenants</span><span>Planning</span><span>Absences</span>
+              <span>Notes</span><span>Alternance</span><span>Demandes</span><span>Salles</span>
+            </div>
+            """)
+            reset = gr.Button("↺ Nouvelle conversation", variant="secondary", size="sm")
+            gr.HTML("""
+            <div class="avert">Les droits du profil sont appliqués par le serveur. Les courriers sont proposés
+            en <b>brouillon à valider par un humain</b> : rien n'est envoyé automatiquement.</div>
+            """)
 
-    with gr.Group(elem_classes="panel"):
-        gr.HTML('<div class="panel-title">Questions rapides</div><div class="panel-subtitle">Cliquez sur un exemple pour le charger dans le champ de message.</div>')
-        gr.Examples(examples=EXAMPLES, inputs=msg, label="Explorer les demandes fréquentes", examples_per_page=8, elem_id="quick-examples")
+        with gr.Column(scale=3, min_width=360, elem_id="main"):
+            chat = gr.Chatbot(
+                show_label=False, height=520, elem_id="chatbot",
+                buttons=["copy"],
+                avatar_images=(None, str(AVATAR_IMAGE) if AVATAR_IMAGE.exists() else None),
+                placeholder=("<div style='text-align:center;padding:40px 20px;color:#6b7280'>"
+                             "<div style='font-size:22px;font-weight:700;color:#111827;margin-bottom:6px'>Bonjour, je suis NEXA.</div>"
+                             "Posez une question en langage naturel, ou choisissez un exemple ci-dessous.</div>"),
+            )
+            with gr.Row(equal_height=True):
+                msg = gr.Textbox(placeholder="Ex. : Quels justificatifs sont en attente pour ETU-0001 ?",
+                                 show_label=False, lines=1, max_lines=5, scale=8, container=False,
+                                 elem_id="message-box", autofocus=True)
+                send = gr.Button("Envoyer", scale=1, min_width=110, elem_id="send-btn")
+            gr.HTML("<p class='ex-label'>Exemples par thématique</p>")
+            with gr.Row():
+                boutons = [gr.Button(label, size="sm", elem_classes="ex-btn", min_width=0) for label, _ in EXAMPLES[:4]]
+            with gr.Row():
+                boutons += [gr.Button(label, size="sm", elem_classes="ex-btn", min_width=0) for label, _ in EXAMPLES[4:]]
 
     gr.HTML("""
-    <div id="footer-note">NEXA Digital School · Assistant IA interne · Données pédagogiques fictives · Vérifiez les informations importantes avant toute décision.<br>
-    Les courriers et messages sont uniquement préparés en brouillon : aucune action ni aucun envoi n’est effectué sans validation humaine.</div>
+    <div id="footer-note">NEXA Digital School · Assistant IA interne · Données fictives et pseudonymisées ·
+    Vérifiez les informations importantes avant toute décision.</div>
     """)
 
     msg.submit(respond, [msg, chat, profile], [msg, chat])
     send.click(respond, [msg, chat, profile], [msg, chat])
-    clear.click(clear_conversation, outputs=[chat, msg])
     reset.click(clear_conversation, outputs=[chat, msg])
+    profile.change(changer_profil, inputs=profile, outputs=[droits, chat, msg])
+    for bouton, (_, question) in zip(boutons, EXAMPLES):
+        bouton.click(lambda q=question: q, outputs=msg)
 
 if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
         server_port=int(os.getenv("PORT", "7860")),
         show_error=False,
-        theme=gr.themes.Soft(primary_hue="violet", secondary_hue="slate", neutral_hue="slate"),
+        theme=gr.themes.Soft(primary_hue="violet", secondary_hue="slate", neutral_hue="slate",
+                             font=[gr.themes.GoogleFont("Inter"), "system-ui", "sans-serif"]),
         css=CSS,
+        head=HEAD,
         allowed_paths=[str(ASSETS_DIR)],
     )
